@@ -1,0 +1,648 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rect}[4]{[#1,#2]\times[#3,#4]}
+
+\input{figures.tex}
+
+\begin{document}
+
+\title[Area enclosed by the $1,2,\dots,k$ left-turn walk]{The area enclosed by the repeated
+$1,2,\dots,k$ left-turn walk\\ (a proof of the formula conjectured in OEIS A402918)}
+\author{EJ Archuleta}
+\date{December 24, 2026}
+
+\begin{abstract}
+A walker on the square grid takes $1$ step, turns left through a right angle, takes $2$ steps,
+turns left, and so on up to $k$ steps, and then repeats this block of $k$ moves until the walk
+closes up. We prove that the walk closes if and only if $4\nmid k$, and that the area it then
+encloses is $48j^2+8j+1$, $28j^2+10j+2$ or $48j^2+40j+8$ according as $k=4j+1$, $4j+2$ or $4j+3$.
+This proves the formula, and the generating function, conjectured by Brooklyn Appling in entry
+A402918 of the On-Line Encyclopedia of Integer Sequences.
+The proof writes the walk as a sum of counterclockwise boundaries of explicit regions; it also
+shows that the walk winds at least once around every point of the enclosed region, so the result
+does not depend on which of the two usual meanings of ``enclosed'' is used.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+
+We identify the plane with $\C$ and write $(x,y)$ for $x+iy$. Fix an integer $k\ge 1$. The walker
+starts at $0$ facing east. One \emph{block} consists of $k$ moves: for $n=1,\dots,k$ the walker goes
+$n$ units straight ahead and then turns left through a right angle. The walker repeats the block
+for ever. In the first block the $n$th segment has direction $i^{\,n-1}$, so after $m$ segments
+the walker is at
+\begin{gather*}
+z_m=\sum_{n=1}^{m} n\,i^{\,n-1},\\
+z_{4a}=(-2a,-2a),\qquad z_{4a+1}=(2a+1,-2a),\\
+z_{4a+2}=(2a+1,2a+2),\qquad z_{4a+3}=(-2a-2,2a+2).
+\end{gather*}
+(The four formulas follow by induction on $m$, since $z_m=z_{m-1}+m\,i^{\,m-1}$.) We write $S_m$ for
+the polygonal path $z_0z_1\cdots z_m$, the \emph{spiral} with $m$ segments; \emph{segment $n$} is
+$[z_{n-1},z_n]$. The spiral is a simple path.
+
+After a block the walker's heading has been multiplied by $i^{\,k}$. Hence each block is the image of
+the previous one under the map
+\[
+T(z)=i^{\,k}z+z_k ,
+\]
+and the $p$th block ($p=0,1,2,\dots$) is $T^pS_k$.
+
+If $4\mid k$, then $T$ is the translation by $z_k=(-k/2,-k/2)\neq0$, the walk is unbounded, and it
+never closes. If $4\nmid k$, then $T$ is a rotation through $k$ right angles about the point
+$c=z_k/(1-i^{\,k})$; its order is $N=4$ if $k$ is odd and $N=2$ if $k\equiv2\pmod 4$. After $N$ blocks
+the walker is back at $0$ facing east, and the walk repeats. So for $4\nmid k$ the walk traces the
+closed path
+\[
+\Gamma_k=S_k+TS_k+\dots+T^{N-1}S_k
+\]
+with $Nk$ segments. (Remark~\ref{rem:first} shows that the walker does not pass through its
+starting point before the end of $\Gamma_k$, so there is no ambiguity about when the walk
+``is back where it started''.)
+
+For a closed path $\Gamma$ let $U(\Gamma)$ be the unbounded component of $\R^2\setminus\Gamma$. The
+\emph{region enclosed by} $\Gamma$ is $E(\Gamma)=\R^2\setminus U(\Gamma)$: the path together with
+every point that cannot be joined to infinity without crossing it. For $q\notin\Gamma$ we write
+$\omega_q(\Gamma)$ for the winding number of $\Gamma$ about $q$.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge1$ with $4\nmid k$, and let $j=\lfloor k/4\rfloor$. Then
+\[
+\operatorname{area}E(\Gamma_k)=
+\begin{cases}
+48j^2+8j+1 & \text{if } k=4j+1,\\
+28j^2+10j+2 & \text{if } k=4j+2,\\
+48j^2+40j+8 & \text{if } k=4j+3.
+\end{cases}
+\]
+Moreover $\omega_q(\Gamma_k)\ge1$ for every $q\in E(\Gamma_k)\setminus\Gamma_k$, and
+$\omega_q(\Gamma_k)=0$ for every $q\notin E(\Gamma_k)$. In particular the set of points about which
+the walk has nonzero winding number has the same area.
+\end{theorem}
+
+The walk is known as the \emph{spirolateral} of order $k$ with turn angle $90^\circ$
+\cite{odds,gardner}. Sequence A402918 of the OEIS, contributed by Brooklyn Appling \cite{oeis},
+is defined as follows: $a(n)$ is the number of $1\times1$ grid squares about which the closed walk
+has nonzero winding number, where $k$ is the $n$th positive integer not divisible by~$4$. The entry
+states two conjectures, a formula for $a(n)$ and a generating function. Both follow from
+Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:oeis}
+For every $n\ge1$,
+\[
+a(n)=
+\begin{cases}
+(16n^2-24n+11)/3 & \text{if } n\equiv1\pmod 3,\\
+(28n^2-82n+70)/9 & \text{if } n\equiv2\pmod 3,\\
+(16n^2-56n+48)/3 & \text{if } n\equiv0\pmod 3,
+\end{cases}
+\]
+and
+\[
+\sum_{n\ge1}a(n)x^n=\frac{x\,(1+2x+8x^2+54x^3+34x^4+72x^5+41x^6+20x^7+16x^8)}{(1-x^3)^3}.
+\]
+\end{corollary}
+
+\begin{proof}
+The integers $k=4j+r$ with $j\ge0$ and $r\in\{1,2,3\}$ are the positive integers not divisible by
+$4$, and $4j+r$ is the $n$th of them for $n=3j+r$. The walk $\Gamma_k$ runs along grid lines, so the
+winding number is constant on each open unit cell, and each open cell lies either in
+$E(\Gamma_k)\setminus\Gamma_k$ or outside $E(\Gamma_k)$. By Theorem~\ref{thm:main} the cells with
+nonzero winding number are exactly those of the first kind, and since $\Gamma_k$ has area $0$ their
+number is $\operatorname{area}E(\Gamma_k)$. Substituting $j=(n-r)/3$ in the three formulas of
+Theorem~\ref{thm:main} gives
+\begin{align*}
+48j^2+8j+1&=(16n^2-24n+11)/3 &&(n=3j+1),\\
+28j^2+10j+2&=(28n^2-82n+70)/9 &&(n=3j+2),\\
+48j^2+40j+8&=(16n^2-56n+48)/3 &&(n=3j+3).
+\end{align*}
+For the generating function, put $a(m)=0$ for $m\le0$ and $c_n=a(n)-3a(n-3)+3a(n-6)-a(n-9)$, so that
+$(1-x^3)^3\sum_{n\ge1}a(n)x^n=\sum_{n\ge1}c_nx^n$. On each residue class modulo $3$ the sequence
+$a(n)$ is a quadratic polynomial in $n$, so its third difference with step $3$ vanishes: $c_n=0$
+for $n\ge10$. From $a(1),\dots,a(9)=1,2,8,57,40,96,209,134,280$ we get
+$c_1,\dots,c_9=1,2,8,54,34,72,41,20,16$.
+\end{proof}
+
+The region $E(\Gamma_k)$ is described explicitly in Propositions \ref{prop:two}, \ref{prop:one}
+and~\ref{prop:three}. For $j\ge1$ and $k$ odd it is a ``pinwheel'' of four congruent rectangles
+around a small central square, a polygon with $12$ sides; for $k\equiv2\pmod4$ it is the union of
+two overlapping rectangles, a polygon with $8$ sides. Figure~\ref{fig} shows $k=9,10,11$.
+
+\begin{figure}[ht]
+\centering
+\figA\hfill\figB\hfill\figC
+\caption{The walks $\Gamma_9$, $\Gamma_{10}$, $\Gamma_{11}$ (thin black lines; the dot is the
+starting point). The tinted rectangles are the outermost rectangles $T^tQ_m$ of
+Section~\ref{sec:peel}. The region with the heavy outline is the central piece: the staircase
+polygon $D$ for odd $k$, and the dominoes $\Delta_a$ for $k=10$.}\label{fig}
+\end{figure}
+
+\section{Chains and winding numbers}\label{sec:chains}
+
+For points $a\ne b$ and a point $q\notin[a,b]$ let
+\[
+\omega_q[a,b]=\frac1{2\pi}\operatorname{Arg}\frac{b-q}{a-q}\in\bigl(-\tfrac12,\tfrac12\bigr)
+\]
+(the principal value; the quotient is not a negative real number because $q\notin[a,b]$). This is the
+signed angle, in turns, that $[a,b]$ subtends at $q$. Clearly $\omega_q[b,a]=-\omega_q[a,b]$, and
+$\omega_q[a,b]=\omega_q[a,p]+\omega_q[p,b]$ when $p$ lies on $[a,b]$.
+
+A \emph{chain} is a finite formal sum of oriented segments. We regard two chains as equal if one
+is obtained from the other by a sequence of the following operations and their inverses: splitting a
+segment $[a,b]$ into $[a,p]+[p,b]$ at a point $p$ of it, and deleting a pair $[a,b]+[b,a]$. A
+polygonal path is the chain formed by its segments. For a chain $\gamma=\sum_r[a_r,b_r]$ and a
+point $q$ on none of the segments $[a_r,b_r]$ we put $\omega_q(\gamma)=\sum_r\omega_q[a_r,b_r]$.
+By the two rules above, equal chains give the same value at every point $q$ that lies on no segment
+of either expression and on no segment used in between. If $\gamma$ is a closed polygonal path,
+$\omega_q(\gamma)$ is its winding number about $q$. We use two standard facts.
+
+\begin{itemize}
+\item[(W1)] If $Q$ is a closed rectangle and $\partial Q$ is its boundary traversed
+counterclockwise, then $\omega_q(\partial Q)=1$ for $q\in\interior Q$ and $\omega_q(\partial Q)=0$
+for $q\notin Q$.
+\item[(W2)] (Jordan curve theorem for polygons.) If $C$ is a simple closed polygonal path, then
+$\R^2\setminus C$ has exactly two components, a bounded one and an unbounded one. Writing $D$ for
+the closure of the bounded one, $D$ is the union of $C$ and the bounded component,
+$\R^2\setminus D$ is connected, and there is $\varepsilon\in\{1,-1\}$ such that
+$\omega_q(C)=\varepsilon$ for all $q\in\interior D$, while $\omega_q(C)=0$ for $q\notin D$.
+\end{itemize}
+
+Winding numbers are constant on each component of the complement of a closed path, and they
+vanish on the unbounded component. An isometry $F$ of the plane that preserves orientation
+satisfies $\omega_{F(q)}(F\gamma)=\omega_q(\gamma)$.
+
+The following lemma reduces Theorem~\ref{thm:main} to finding a suitable decomposition of
+$\Gamma_k$. A \emph{region} here means a closed rectangle or the closed region $D$ bounded by a
+simple closed polygon as in (W2).
+
+\begin{lemma}\label{lem:frame}
+Let $\Gamma$ be a closed polygonal path. Suppose that there are regions $R_1,\dots,R_n$ and a finite
+union $X$ of segments such that
+\begin{itemize}
+\item[(a)] $\omega_q(\Gamma)=\sum_{r=1}^n\one_{R_r}(q)$ for every $q\notin X$;
+\item[(b)] $\Gamma\subseteq P$, where $P=R_1\cup\dots\cup R_n$;
+\item[(c)] $\R^2\setminus P$ is connected.
+\end{itemize}
+Then $E(\Gamma)=P$, we have $\omega_q(\Gamma)\ge1$ for all $q\in P\setminus\Gamma$, and
+$\omega_q(\Gamma)=0$ for all $q\notin P$.
+\end{lemma}
+
+\begin{proof}
+Let $U=U(\Gamma)$. The set $\R^2\setminus P$ is connected by (c), unbounded, and disjoint from
+$\Gamma$ by (b); hence $\R^2\setminus P\subseteq U$, and $\omega_q(\Gamma)=0$ there.
+
+Now let $q\in P\setminus\Gamma$, and choose a disc $B$ about $q$ that is disjoint from $\Gamma$.
+The point $q$ lies in some $R_r$, and $R_r$ is the closure of its interior, so $B$ meets
+$\interior R_r$. The set $X\cup\partial R_1\cup\dots\cup\partial R_n$ is a finite union of segments,
+so there is a point $q'\in B\cap\interior R_r$ outside it. By (a), $\omega_{q'}(\Gamma)\ge1$. Since
+$B$ is connected and misses $\Gamma$, the points $q$ and $q'$ lie in the same component of
+$\R^2\setminus\Gamma$; therefore $\omega_q(\Gamma)=\omega_{q'}(\Gamma)\ge1$, and in particular
+$q\notin U$. Together with $\Gamma\cap U=\emptyset$ this gives $P\cap U=\emptyset$. Hence
+$U=\R^2\setminus P$ and $E(\Gamma)=P$.
+\end{proof}
+
+\section{Peeling rectangles off the spiral}\label{sec:peel}
+
+Let $B_n$ be the smallest closed rectangle with sides parallel to the axes that contains $S_n$.
+From the formulas for $z_m$ one gets, by induction on $n$ (each new vertex $z_n$ pushes one side of
+the box outwards),
+\begin{equation}\label{eq:boxes}
+\begin{aligned}
+B_{4a}&=\rect{-2a}{2a-1}{-2a}{2a}, & B_{4a+1}&=\rect{-2a}{2a+1}{-2a}{2a},\\
+B_{4a+2}&=\rect{-2a}{2a+1}{-2a}{2a+2}, & B_{4a+3}&=\rect{-2a-2}{2a+1}{-2a}{2a+2},
+\end{aligned}
+\end{equation}
+valid for $n\ge3$ (and also for $n=1,2$, where the box is degenerate or equals $\rect0102$).
+For $n\ge3$ the points $z_{n-2},z_{n-1},z_n$ are three corners of $B_n$, and
+$B_3\subseteq B_4\subseteq B_5\subseteq\cdots$.
+
+For $m\ge4$ put $Q_m=B_{m-1}$. Its sides have lengths $m-1$ and $m-2$.
+
+\begin{lemma}[Peeling]\label{lem:peel}
+Let $m\ge4$, let $d=i^{\,m}$ (the direction of segment $m-3$), and let $a_m=z_{m-4}-2d$. Then, as
+chains,
+\[
+S_m=S_{m-4}+\partial Q_m+L_m,\qquad L_m=[z_{m-4},a_m]+[a_m,z_m],
+\]
+where $\partial Q_m$ is traversed counterclockwise. The path $L_m$ goes $2$ units in direction $-d$
+and then $2$ units in direction $-id$.
+\end{lemma}
+
+\begin{proof}
+Segments $m-3,\dots,m$ have directions $d,\ id,\ -d,\ -id$, so
+\begin{align*}
+z_{m-3}&=z_{m-4}+(m-3)d, & z_{m-2}&=z_{m-3}+(m-2)\,id,\\
+z_{m-1}&=z_{m-2}-(m-1)d, & z_m&=z_{m-1}-m\,id .
+\end{align*}
+Hence $a_m+(m-1)d=z_{m-3}$ and $z_{m-1}-(m-2)\,id=z_{m-4}-2d=a_m$. So
+$a_m,z_{m-3},z_{m-2},z_{m-1}$ are, in counterclockwise order, the corners of a rectangle; three of
+them are corners of $B_{m-1}$, so the rectangle is $Q_m$. The point $a_m$ lies on segment $m$, at
+distance $m-2$ from $z_{m-1}$ and distance $2$ from $z_m$, and $z_{m-4}$ lies on the side
+$[a_m,z_{m-3}]$. Therefore
+\begin{align*}
+S_m-S_{m-4}&=[z_{m-4},z_{m-3}]+[z_{m-3},z_{m-2}]+[z_{m-2},z_{m-1}]+[z_{m-1},a_m]+[a_m,z_m]\\
+&=\partial Q_m-[a_m,z_{m-4}]+[a_m,z_m]\\
+&=\partial Q_m+L_m .\qedhere
+\end{align*}
+\end{proof}
+
+Applying the lemma $j$ times we get, for $r\ge0$, $j\ge0$ and $m=r+4j$,
+\begin{equation}\label{eq:peel}
+S_m=S_r+\Lambda+\sum_{i=0}^{j-1}\partial Q_{m-4i},\qquad \Lambda=L_{r+4}+L_{r+8}+\dots+L_m .
+\end{equation}
+Here $\Lambda$ is a \emph{staircase} from $z_r$ to $z_m$: it repeats $j$ times the pattern ``$2$ units
+in direction $-i^{\,m}$, then $2$ units in direction $-i^{\,m+1}$''. The rectangles in
+\eqref{eq:peel} are nested: $Q_{m-4i}\subseteq Q_m$.
+
+Below we describe lattice paths by their steps: $E^n$, $N^n$, $W^n$, $S^n$ mean $n$ units east,
+north, west, south, and $(\cdots)^j$ means $j$ repetitions. In each of the three cases we
+write $T^tQ$ for the image of a rectangle under $T^t$, and we use that
+$\Gamma_k=\sum_{t=0}^{N-1}T^tS_k$.
+
+\section{The case \texorpdfstring{$k=4j+2$}{k = 4j+2}}
+
+Here $z_k=(2j+1,2j+2)$, $N=2$, and $T(z)=z_k-z$ is the half-turn about
+$c=(j+\frac12,\,j+1)$.
+
+\begin{proposition}\label{prop:two}
+Let $k=4j+2$. If $j=0$, then $E(\Gamma_k)=\rect0102$. If $j\ge1$, then $E(\Gamma_k)=B\cup TB$, where
+\[
+B=\rect{-2j}{2j+1}{-2j}{2j},\qquad TB=\rect{0}{4j+1}{2}{4j+2}.
+\]
+In both cases the area is $28j^2+10j+2$, and the winding number statements of
+Theorem~\ref{thm:main} hold.
+\end{proposition}
+
+\begin{proof}
+Apply \eqref{eq:peel} with $m=k$, $r=2$:
+$S_k=\sigma+\sum_{i=0}^{j-1}\partial Q_{k-4i}$, where $\sigma=S_2+\Lambda$ is the path
+$E^1N^2(E^2N^2)^j$ from $0$ to $z_k$. For $0\le a\le j$ let $\Delta_a=\rect{2a}{2a+1}{2a}{2a+2}$ (a
+``domino''). We claim that
+\begin{equation}\label{eq:dominoes}
+\sigma+T\sigma=\sum_{a=0}^{j}\partial\Delta_a .
+\end{equation}
+Indeed, cutting each step $E^2$ of $\sigma$ in the middle we have
+$\sigma=\sum_{a=0}^{j}(e_a+n_a)+\sum_{a=1}^{j}f_a$ with
+\[
+e_a=[(2a,2a),(2a+1,2a)],\quad n_a=[(2a+1,2a),(2a+1,2a+2)],\quad f_a=[(2a-1,2a),(2a,2a)].
+\]
+Now $e_a$ and $n_a$ are the bottom and right sides of $\Delta_a$, and, since
+$T(x,y)=(2j+1-x,\,2j+2-y)$, the segments $Te_{j-a}=[(2a+1,2a+2),(2a,2a+2)]$ and
+$Tn_{j-a}=[(2a,2a+2),(2a,2a)]$ are its top and left sides, all four with the counterclockwise
+orientation. Finally $Tf_{j+1-a}=[(2a,2a),(2a-1,2a)]=-f_a$, so the $f$'s cancel. This proves
+\eqref{eq:dominoes}, and therefore
+\[
+\Gamma_k=S_k+TS_k=\sum_{a=0}^{j}\partial\Delta_a+\sum_{t=0}^{1}\sum_{i=0}^{j-1}\partial\,T^tQ_{k-4i}.
+\]
+By (W1), condition (a) of Lemma~\ref{lem:frame} holds with the dominoes and the rectangles
+$T^tQ_{k-4i}$ as regions.
+
+If $j=0$ the only region is $\Delta_0=\rect0102$, and $\Gamma_2=\partial\Delta_0$; Lemma
+\ref{lem:frame} applies with $P=\Delta_0$.
+
+Let $j\ge1$ and $B=Q_k=B_{4j+1}$, given by \eqref{eq:boxes}. All the rectangles $T^tQ_{k-4i}$ lie in
+$T^tB$, the dominoes $\Delta_0,\dots,\Delta_{j-1}$ lie in $B$, and
+$\Delta_j=\rect{2j}{2j+1}{2j}{2j+2}\subseteq TB$. Hence $P=B\cup TB$ is the union of the regions.
+Condition (b): $S_{k-1}\subseteq B$, and segment $k$ is $\{2j+1\}\times[-2j,2j+2]$, which lies in
+$B\cup TB$; so $S_k\subseteq P$, and $TS_k\subseteq TP=P$. Condition (c): $B$ and $TB$ are convex and
+both contain $c$ (because $2\le j+1\le 2j$), so $P$ is star-shaped about $c$ and its complement is
+connected. By Lemma~\ref{lem:frame}, $E(\Gamma_k)=P$. Finally
+$B\cap TB=\rect{0}{2j+1}{2}{2j}$, so
+\[
+\operatorname{area}P=2\cdot(4j+1)\cdot 4j-(2j+1)(2j-2)=28j^2+10j+2 .\qedhere
+\]
+\end{proof}
+
+\section{A lemma on staircase polygons}
+
+In the two odd cases the central piece is bounded by four staircases. The following lemma
+contains what we need about it.
+
+\begin{lemma}\label{lem:diamond}
+Let $\rho$ be the rotation through a right angle counterclockwise about a point $c$, and let
+$\beta$ be a polygonal path from a point $p$ to $\rho(p)$. Suppose that the closed path
+$C=\beta+\rho\beta+\rho^2\beta+\rho^3\beta$ is simple and that $c\notin C$. Let $D$ be the closed
+region bounded by $C$. Then $c\in\interior D$, $\rho D=D$, and $\omega_q(C)=\one_D(q)$ for all
+$q\notin C$.
+\end{lemma}
+
+\begin{proof}
+Clearly $\rho C=C$, hence $\rho D=D$. Along $\beta$ the argument of $z-c$ changes by
+$\frac\pi2+2\pi n$ for some integer $n$, because $\beta$ runs from $p$ to $\rho(p)$; that is,
+$\omega_c(\beta)=\frac14+n$. Rotation about $c$ does not change $\omega_c$, so
+$\omega_c(C)=4\omega_c(\beta)=1+4n$. By (W2) $\omega_c(C)\in\{0,1,-1\}$, so $\omega_c(C)=1$. Thus
+$c\in\interior D$ and $\varepsilon=1$ in (W2).
+\end{proof}
+
+\section{The case \texorpdfstring{$k=4j+1$}{k = 4j+1}}
+
+Here $z_k=(2j+1,-2j)$, $N=4$, and $T(x,y)=(2j+1-y,\;x-2j)$ is the rotation through a right angle
+counterclockwise about $c=(2j+\frac12,\frac12)$.
+
+Apply \eqref{eq:peel} with $m=k$, $r=1$: $S_k=\sigma+\sum_{i=0}^{j-1}\partial Q_{k-4i}$, where
+$\sigma=S_1+\Lambda$ is the path $E^1(S^2E^2)^j$ from $0$ to $z_k=T(0)$. Let
+\[
+C=\sigma+T\sigma+T^2\sigma+T^3\sigma ,
+\]
+a closed lattice path. Then
+\begin{equation}\label{eq:gamma1}
+\Gamma_k=C+\sum_{t=0}^{3}\sum_{i=0}^{j-1}\partial\,T^tQ_{k-4i}.
+\end{equation}
+
+\begin{lemma}\label{lem:simple1}
+The closed path $C$ is simple, and $c\notin C$.
+\end{lemma}
+
+\begin{proof}
+For $j=0$ the path $C$ is the boundary of the unit square $\rect0101$ and $c$ is its centre. Let
+$j\ge1$. Consider the functions $g=x-y$ and $h=x+y$. From the formula for $T$,
+\begin{equation}\label{eq:gh1}
+h\circ T=1+g,\qquad g\circ T=4j+1-h .
+\end{equation}
+Along $\sigma$ every step goes east or south, so $g$ is strictly increasing, from $0$ to $4j+1$; and
+$h$ takes values in $[-1,1]$, with $h=1$ at the end point. (After $E^1$ we have $h=1$; each $S^2$
+lowers $h$ to $-1$ and each $E^2$ raises it back to $1$.) By \eqref{eq:gh1}:
+\begin{itemize}
+\item on $T\sigma$, $h$ is strictly increasing from $1$ to $4j+2$, and $g\in[4j,4j+2]$;
+\item on $T^2\sigma$, $g$ is strictly decreasing from $4j$ to $-1$, and $h\in[4j+1,4j+3]$;
+\item on $T^3\sigma$, $h$ is strictly decreasing from $4j+1$ to $0$, and $g\in[-2,0]$.
+\end{itemize}
+Each of the four arcs is simple, since one of $g,h$ is strictly monotone along it. The arcs
+$\sigma$ and $T^2\sigma$ are disjoint because $h\le1<4j+1$ on the first. The arcs $T\sigma$ and
+$T^3\sigma$ are disjoint because $g\ge4j>0$ on the first. On $T\sigma$ we have $h\ge1$, with
+equality only at its initial point $z_k$, while $h\le1$ on $\sigma$; so
+$\sigma\cap T\sigma=\{z_k\}$. Applying $T^t$ shows that consecutive arcs meet only in their common
+end point. Hence $C$ is simple. Finally $h(c)=2j+1$ and $g(c)=2j$, which is excluded on each arc by
+the bounds above ($h\le 1$; $g\ge 4j$; $h\ge4j+1$; $g\le0$).
+\end{proof}
+
+By Lemmas \ref{lem:simple1} and~\ref{lem:diamond} (with $\rho=T$, $\beta=\sigma$), $C$ bounds a closed
+region $D$ with $c\in\interior D$ and $\omega_q(C)=\one_D(q)$. With \eqref{eq:gamma1} and (W1), condition
+(a) of Lemma~\ref{lem:frame} holds for $\Gamma_k$, the regions being $D$ and the rectangles
+$T^tQ_{k-4i}$. Their union is
+\[
+P=D\cup A_0\cup A_1\cup A_2\cup A_3,\qquad A_t=T^tQ_k ,
+\]
+if $j\ge1$, and $P=D$ if $j=0$.
+
+\begin{proposition}\label{prop:one}
+Let $k=4j+1$. If $j=0$, then $E(\Gamma_k)=\rect0101$. If $j\ge1$, then
+$E(\Gamma_k)=A_0\cup A_1\cup A_2\cup A_3\cup H$, where
+\begin{align*}
+A_0&=\rect{-2j}{2j-1}{-2j}{2j}, & A_1&=\rect{1}{4j+1}{-4j}{-1},\\
+A_2&=\rect{2j+2}{6j+1}{1-2j}{2j+1}, & A_3&=\rect{0}{4j}{2}{4j+1},
+\end{align*}
+and $H=\rect{2j-1}{2j+2}{-1}{2}$ is the square of side $3$ centred at $c$. In both cases the
+area is $48j^2+8j+1$, and the winding number statements of Theorem~\ref{thm:main} hold.
+\end{proposition}
+
+\begin{proof}
+For $j=0$ we have $\Gamma_1=C=\partial D$ with $D=\rect0101$, and Lemma~\ref{lem:frame} applies with
+$P=D$. Let $j\ge1$. By \eqref{eq:boxes}, $A_0=Q_k=B_{4j}$ is as stated. It is convenient to use the
+coordinates $u=x-2j-\frac12$, $v=y-\frac12$ centred at $c$, in which $T(u,v)=(-v,u)$. Then
+\begin{align*}
+A_0&=\{-4j-\tfrac12\le u\le-\tfrac32,\ \ -2j-\tfrac12\le v\le 2j-\tfrac12\},\\
+A_1&=\{-2j+\tfrac12\le u\le 2j+\tfrac12,\ \ -4j-\tfrac12\le v\le-\tfrac32\},\\
+A_2&=\{\tfrac32\le u\le 4j+\tfrac12,\ \ -2j+\tfrac12\le v\le 2j+\tfrac12\},\\
+A_3&=\{-2j-\tfrac12\le u\le 2j-\tfrac12,\ \ \tfrac32\le v\le 4j+\tfrac12\},
+\end{align*}
+which gives the formulas for $A_1,A_2,A_3$, and $H=\{|u|\le\frac32,\ |v|\le\frac32\}$. Put
+$P'=A_0\cup A_1\cup A_2\cup A_3\cup H$; note $TP'=P'$. We show $P=P'$ in three steps.
+
+\emph{Step 1: $C\subseteq A_0\cup A_1\cup A_2\cup A_3$.} Every point of $\sigma$ has
+$0\le x\le 2j+1$ and $-2j\le y\le0$. The points with $x\le 2j-1$ lie in $A_0$. The others form the
+second half of the last step, from $(2j-1,-2j)$ to $(2j+1,-2j)$, which lies in $A_1$ because
+$1\le 2j-1$ and $-4j\le-2j\le-1$. So $\sigma\subseteq A_0\cup A_1$, and the claim follows by
+applying $T^t$.
+
+\emph{Step 2: $P'$ is star-shaped about $c$.} Let
+$A_0^+=\{-4j-\frac12\le u\le\frac32,\ -2j-\frac12\le v\le 2j-\frac12\}$, a rectangle containing $A_0$
+and $c$. We claim $A_0^+\subseteq P'$. A point of $A_0^+$ with $u\le-\frac32$ is in $A_0$. If
+$|u|\le\frac32$, then it is in $H$ when $|v|\le\frac32$, in $A_1$ when $v\le-\frac32$ (as
+$\frac32\le 2j-\frac12$ and $v\ge-2j-\frac12\ge-4j-\frac12$), and in $A_3$ when $v\ge\frac32$ (as
+$v\le 2j-\frac12\le4j+\frac12$). Since also $H\subseteq A_0^+$, we get
+$P'=\bigcup_{t=0}^3T^tA_0^+$, a union of four convex sets containing $c$. Hence $P'$ is star-shaped
+about $c$, and $\R^2\setminus P'$ is connected.
+
+\emph{Step 3: $H\subseteq D\subseteq P'$.} The set $\R^2\setminus P'$ is connected, unbounded and, by
+Step~1, disjoint from $C$; so it lies in the unbounded component of $\R^2\setminus C$, that is,
+$D\subseteq P'$. The open square $\interior H$ is connected and disjoint from $A_0,\dots,A_3$, hence
+from $C$, and it contains the point $c\in\interior D$; so $\interior H\subseteq\interior D$ and
+$H\subseteq D$.
+
+Thus $P=D\cup\bigcup_tA_t=P'$. We check the remaining conditions of Lemma~\ref{lem:frame}.
+Condition (c) is Step~2. For (b): $S_{k-1}\subseteq B_{k-1}=A_0$, and segment $k$ is
+$[-2j,2j+1]\times\{-2j\}$, which lies in $A_0\cup A_1$ as in Step~1. So $S_k\subseteq P$ and
+$T^tS_k\subseteq T^tP=P$. Hence $E(\Gamma_k)=P$.
+
+It remains to compute the area. Each $A_t$ has area $4j(4j-1)$. Opposite arms are disjoint
+($u\le-\frac32$ on $A_0$, $u\ge\frac32$ on $A_2$, and similarly for $A_1,A_3$), so no point lies in
+three arms. Adjacent arms overlap in a rectangle congruent to
+$A_0\cap A_1=\{-2j+\frac12\le u\le-\frac32,\ -2j-\frac12\le v\le-\frac32\}$, of area $(2j-2)(2j-1)$.
+The square $H$ has area $9$ and meets the arms only along its boundary. Therefore
+\[
+\operatorname{area}P=4\cdot4j(4j-1)-4(2j-2)(2j-1)+9=48j^2+8j+1 .\qedhere
+\]
+\end{proof}
+
+\section{The case \texorpdfstring{$k=4j+3$}{k = 4j+3}}
+
+Here $z_k=(-2j-2,2j+2)$, $N=4$, and $T(x,y)=(y-2j-2,\;2j+2-x)$ is the rotation through a right
+angle \emph{clockwise} about $c=(0,2j+2)$. Let $\rho=T^{-1}=T^3$, the counterclockwise rotation
+$\rho(x,y)=(2j+2-y,\;x+2j+2)$.
+
+Now we peel the spiral $S_{k-1}$: by \eqref{eq:peel} with $m=k-1=4j+2$ and $r=2$,
+\[
+S_k=\alpha+s+\sum_{i=0}^{j-1}\partial Q_{k-1-4i},
+\]
+where $\alpha=S_2+\Lambda$ is the path $E^1N^2(E^2N^2)^j$ from $0$ to $z_{k-1}=(2j+1,2j+2)$ and
+$s=[z_{k-1},z_k]$ is segment $k$, which runs west along the line $y=2j+2$ through the centre $c$.
+Since $T^2(x,y)=(-x,\,4j+4-y)$, the segment $T^2s$ runs east along the same line from
+$(-2j-1,2j+2)$ to $(2j+2,2j+2)$. The two overlap, with opposite orientations, on
+$-2j-1\le x\le 2j+1$, and what remains is
+\[
+s+T^2s=\tau+T^2\tau,\qquad \tau=[(2j+1,2j+2),(2j+2,2j+2)] .
+\]
+Consequently $\sum_{t=0}^3T^ts=\sum_{t=0}^3T^t\tau$. Let $\beta=\alpha+\tau$, the path
+\[
+\beta=E^1N^2(E^2N^2)^jE^1\quad\text{from $0$ to $(2j+2,2j+2)=\rho(0)$,}
+\]
+and let $C=\beta+\rho\beta+\rho^2\beta+\rho^3\beta$, a closed lattice path. As
+$\{\rho^t\}=\{T^t\}$, we obtain
+\begin{equation}\label{eq:gamma3}
+\Gamma_k=\sum_{t=0}^3T^t(\alpha+s)+\sum_{t=0}^{3}\sum_{i=0}^{j-1}\partial\,T^tQ_{k-1-4i}
+=C+\sum_{t=0}^{3}\sum_{i=0}^{j-1}\partial\,T^tQ_{k-1-4i}.
+\end{equation}
+
+\begin{lemma}\label{lem:simple3}
+The closed path $C$ is simple, and $c\notin C$.
+\end{lemma}
+
+\begin{proof}
+Again let $g=x-y$ and $h=x+y$. Now
+\begin{equation}\label{eq:gh3}
+h\circ\rho=4j+4+g,\qquad g\circ\rho=-h .
+\end{equation}
+Along $\beta$ every step goes east or north, so $h$ is strictly increasing, from $0$ to $4j+4$; and
+$g\in[-1,1]$. (After $E^1$ we have $g=1$; each $N^2$ lowers $g$ to $-1$, each $E^2$ raises it to
+$1$, and the final $E^1$ raises it from $-1$ to $0$.) By \eqref{eq:gh3}:
+\begin{itemize}
+\item on $\rho\beta$, $g$ is strictly decreasing from $0$ to $-4j-4$, and $h\in[4j+3,4j+5]$;
+\item on $\rho^2\beta$, $h$ is strictly decreasing from $4j+4$ to $0$, and $g\in[-4j-5,-4j-3]$;
+\item on $\rho^3\beta$, $g$ is strictly increasing from $-4j-4$ to $0$, and $h\in[-1,1]$.
+\end{itemize}
+Each arc is simple. The arcs $\beta$ and $\rho^2\beta$ are disjoint because $g\ge-1>-4j-3$ on the
+first; $\rho\beta$ and $\rho^3\beta$ are disjoint because $h\ge4j+3>1$ on the first. A point of
+$\beta\cap\rho\beta$ has $h\ge4j+3$ and $g\ge-1$. The points of $\beta$ with $h\ge4j+3$ form its last
+step $\tau$, on which $h$ grows from $4j+3$ to $4j+4$. The points of $\rho\beta$ with $g\ge-1$ form
+its first unit step, from $(2j+2,2j+2)$ to $(2j+2,2j+3)$. These two segments meet only in
+$(2j+2,2j+2)$, the common end point of the two arcs. Applying $\rho^t$, consecutive arcs meet only
+in their common end point, and $C$ is simple. Finally $h(c)=2j+2$ and $g(c)=-2j-2$, which is
+excluded on each arc ($g\ge-1$; $h\ge4j+3$; $g\le-4j-3$; $h\le1$).
+\end{proof}
+
+By Lemmas \ref{lem:simple3} and~\ref{lem:diamond}, $C$ bounds a closed region $D$ with
+$c\in\interior D$ and $\omega_q(C)=\one_D(q)$. With \eqref{eq:gamma3} and (W1), condition (a) of
+Lemma~\ref{lem:frame} holds, the regions being $D$ and the rectangles $T^tQ_{k-1-4i}$. Their union is
+$P=D\cup A_0\cup A_1\cup A_2\cup A_3$ with $A_t=T^tQ_{k-1}$ if $j\ge1$, and $P=D$ if $j=0$.
+
+\begin{proposition}\label{prop:three}
+Let $k=4j+3$. If $j=0$, then $E(\Gamma_k)$ is the union of the four dominoes
+\[
+\rect0102,\quad \rect0223,\quad \rect{-1}{0}{2}{4},\quad \rect{-2}{0}{1}{2}.
+\]
+If $j\ge1$, then $E(\Gamma_k)=A_0\cup A_1\cup A_2\cup A_3\cup H$, where
+\begin{align*}
+A_0&=\rect{-2j}{2j+1}{-2j}{2j}, & A_1&=\rect{-4j-2}{-2}{1}{4j+2},\\
+A_2&=\rect{-2j-1}{2j}{2j+4}{6j+4}, & A_3&=\rect{2}{4j+2}{2}{4j+3},
+\end{align*}
+and $H=\rect{-2}{2}{2j}{2j+4}$ is the square of side $4$ centred at $c$. In both cases the area is
+$48j^2+40j+8$, and the winding number statements of Theorem~\ref{thm:main} hold.
+\end{proposition}
+
+\begin{proof}
+Let $j=0$. Then $C$ is the closed path
+$E^1N^2E^1\,N^1W^2N^1\,W^1S^2W^1\,S^1E^2S^1$ from the origin, and the region $D$ that it bounds is
+the union of the four dominoes listed, of area $8$. Here $P=D$; its complement is connected by
+(W2). The path $\Gamma_3$ has the vertices
+$(0,0)$, $(1,0)$, $(1,2)$, $(-2,2)$, $(-2,1)$, $(0,1)$, $(0,4)$, $(-1,4)$, $(-1,2)$, $(2,2)$,
+$(2,3)$, $(0,3)$, $(0,0)$, and each of its twelve segments lies in $D$. So Lemma~\ref{lem:frame}
+applies.
+
+Let $j\ge1$. By \eqref{eq:boxes}, $A_0=Q_{k-1}=B_{4j+1}$ is as stated. In the coordinates $u=x$,
+$v=y-2j-2$ centred at $c$ we have $T(u,v)=(v,-u)$, so
+\begin{align*}
+A_0&=\{-2j\le u\le 2j+1,\ \ -4j-2\le v\le-2\},\\
+A_1&=\{-4j-2\le u\le-2,\ \ -2j-1\le v\le 2j\},\\
+A_2&=\{-2j-1\le u\le 2j,\ \ 2\le v\le 4j+2\},\\
+A_3&=\{2\le u\le 4j+2,\ \ -2j\le v\le 2j+1\},
+\end{align*}
+which gives the formulas for $A_1,A_2,A_3$, and $H=\{|u|\le2,\ |v|\le2\}$. Put
+$P'=A_0\cup A_1\cup A_2\cup A_3\cup H$; then $TP'=P'$.
+
+\emph{Step 1: $C\subseteq A_0\cup A_1\cup A_2\cup A_3$.} Every point of $\beta$ with $y\le 2j$
+satisfies $0\le x\le2j+1$ and $y\ge0$, so it lies in $A_0$. The remaining points of $\beta$ lie on
+$\{2j+1\}\times[2j,2j+2]$ or on $\tau=[2j+1,2j+2]\times\{2j+2\}$, and these lie in
+$A_3=\rect{2}{4j+2}{2}{4j+3}$ because $j\ge1$. So $\beta\subseteq A_0\cup A_3$; apply $\rho^t$.
+
+\emph{Step 2: $P'$ is star-shaped about $c$.} Let
+$A_0^+=\{-2j\le u\le 2j+1,\ -4j-2\le v\le2\}$, a rectangle containing $A_0$ and $c$. A point of
+$A_0^+$ with $v\le-2$ is in $A_0$. If $|v|\le2$, then it is in $H$ when $|u|\le2$, in $A_1$ when
+$u\le-2$ (as $u\ge-2j\ge-4j-2$ and $[-2,2]\subseteq[-2j-1,2j]$), and in $A_3$ when $u\ge2$ (as
+$u\le 2j+1\le4j+2$ and $[-2,2]\subseteq[-2j,2j+1]$). So $A_0^+\subseteq P'$, and since
+$H\subseteq A_0^+$ we get $P'=\bigcup_tT^tA_0^+$, a union of four convex sets
+containing $c$. Hence $\R^2\setminus P'$ is connected.
+
+\emph{Step 3: $H\subseteq D\subseteq P'$.} This is proved word for word as in
+Proposition~\ref{prop:one}.
+
+Thus $P=P'$, and (c) of Lemma~\ref{lem:frame} holds. For (b): $S_{k-2}\subseteq B_{k-2}=A_0$;
+segment $k-1$ is $\{2j+1\}\times[-2j,2j+2]$, which lies in $A_0\cup A_3$ as in Step~1; and
+segment $k$ is $\{-2j-2\le u\le 2j+1,\ v=0\}$, which lies in $A_1\cup H\cup A_3$. So
+$S_k\subseteq P$ and $T^tS_k\subseteq P$. Hence $E(\Gamma_k)=P$.
+
+Each $A_t$ has area $4j(4j+1)$. Opposite arms are disjoint. Adjacent arms overlap in a rectangle
+congruent to $A_0\cap A_1=\{-2j\le u\le-2,\ -2j-1\le v\le-2\}$, of area $(2j-2)(2j-1)$. The square
+$H$ has area $16$ and meets the arms only along its boundary. Therefore
+\[
+\operatorname{area}P=4\cdot4j(4j+1)-4(2j-2)(2j-1)+16=48j^2+40j+8 .\qedhere
+\]
+\end{proof}
+
+Propositions \ref{prop:two}, \ref{prop:one} and \ref{prop:three} together prove
+Theorem~\ref{thm:main}.
+
+\section{Remarks}
+
+\begin{remark}[The outline]\label{rem:outline}
+For $k=4j+1$ with $j\ge1$, going counterclockwise from the corner $(-2j,-2j)$, the boundary of
+$E(\Gamma_k)$ has the $12$ sides
+\[
+E^{2j+1}\,S^{2j}\,E^{4j}\;\;N^{2j+1}\,E^{2j}\,N^{4j}\;\;W^{2j+1}\,N^{2j}\,W^{4j}\;\;S^{2j+1}\,W^{2j}\,S^{4j}.
+\]
+For $k=4j+3$ with $j\ge1$, starting from $(-2j,-2j)$, it has the $12$ sides
+\[
+E^{4j+1}N^{2j+2}E^{2j+1}\;\;N^{4j+1}W^{2j+2}N^{2j+1}\;\;W^{4j+1}S^{2j+2}W^{2j+1}\;\;S^{4j+1}E^{2j+2}S^{2j+1}.
+\] For $k=4j+2$ with $j\ge1$ the region is the
+union of two rectangles and has the $8$ sides
+$E^{4j+1}N^{2j+2}E^{2j}N^{4j}\;W^{4j+1}S^{2j+2}W^{2j}S^{4j}$ starting from $(-2j,-2j)$.
+Every point of the boundary of $E(\Gamma_k)$ lies on the walk: a boundary point off the walk would
+have a neighbourhood disjoint from $\Gamma_k$ containing points of winding number $0$ and points of
+winding number at least $1$.
+\end{remark}
+
+\begin{remark}[First return]\label{rem:first}
+For $4\nmid k$ the walker is at its starting point only at the beginning and at the end of
+$\Gamma_k$. Indeed, the origin lies on the block $T^tS_k$ if and only if $T^{-t}(0)\in S_k$. The
+point $0$ lies on $S_k$ only as its first point, and $T(0)=z_k$ only as its last point, because the
+spiral is a simple path; these account for the beginning of block $0$ and the end of block $N-1$.
+For odd $k$ the two other points $T^2(0)$, $T^3(0)$ are $(4j+1,1)$, $(2j,2j+1)$ if $k=4j+1$, and
+$(0,4j+4)$, $(2j+2,2j+2)$ if $k=4j+3$; by \eqref{eq:boxes} none of them lies in the bounding box
+$B_k$ of $S_k$ (for $k=1$, when the box is a segment, this is clear).
+\end{remark}
+
+\begin{remark}[Multiples of $4$]
+If $4\mid k$, each block moves the walker by $z_k=(-k/2,-k/2)$ and restores its heading, so the walk
+is invariant under a translation, is unbounded, and never returns to its starting point with its
+starting heading. In fact it never returns to the starting point at all: the first block lies in
+$B_k$, and by \eqref{eq:boxes} the translates $B_k+p\,z_k$ with $p\ge1$ do not contain the origin.
+\end{remark}
+
+\begin{remark}[Computer check]
+Although the proof above is complete, every identity in it was also checked by computer for all
+$k\le 400$ with $4\nmid k$: the winding number of $\Gamma_k$ about each unit cell was compared with
+the sum of indicator functions given by \eqref{eq:dominoes}, \eqref{eq:gamma1} and
+\eqref{eq:gamma3}; the enclosed region was computed independently by a flood fill and compared
+with the regions of Propositions \ref{prop:two}--\ref{prop:three}; and the area was compared with
+the formula. The script \texttt{verify.py} accompanies this note.
+\end{remark}
+
+\subsection*{Acknowledgement}
+This proof was developed with the assistance of Claude, an AI model made by Anthropic.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} B.~Appling, Sequence A402918 in \emph{The On-Line Encyclopedia of Integer
+Sequences}, OEIS Foundation Inc., published electronically at \url{https://oeis.org/A402918},
+November 29, 2026 (accessed December 24, 2026).
+\bibitem{gardner} M.~Gardner, Worm paths, in \emph{Knotted Doughnuts and Other Mathematical
+Entertainments}, W.~H.~Freeman, New York, 1986, pp.~205--221.
+\bibitem{odds} F.~C.~Odds, Spirolaterals, \emph{Mathematics Teacher} \textbf{66} (1973), no.~2,
+121--124.
+\end{thebibliography}
+
+\end{document}
